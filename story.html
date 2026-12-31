@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>مغامرة كودي</title>
+<style>*{box-sizing:border-box;font-family:'Segoe UI',sans-serif}body{margin:0;background:#FFF8E1;text-align:center;padding:10px}.header{background:linear-gradient(135deg,#FF9800,#FF5722);color:#fff;padding:14px;border-radius:0 0 20px 20px}.header h1{margin:0;font-size:26px}.card{background:#fff;max-width:420px;margin:12px auto;padding:14px;border-radius:18px;box-shadow:0 3px 10px rgba(0,0,0,.1)}button{border:none;padding:12px 20px;border-radius:12px;font-size:16px;font-weight:bold;cursor:pointer;margin:4px;background:#FF9800;color:#fff}.locked{opacity:.4;filter:grayscale(1)}.pill{background:#FFE0B2;border-radius:20px;padding:5px 12px;font-weight:bold;display:inline-block;margin:3px}.opt{width:100%;background:#FFF3E0;color:#333}.opt:hover{background:#FFE0B2}#gameArea{margin:10px 0;min-height:120px}.big{font-size:60px}</style>
+</head>
+<body>
+<div class="header"><h1>🗺️ مغامرة كودي الكبيرة 🦁</h1><p>كودي ضاع! ساعده يرجع البيت!</p></div>
+<div class="card"><span class="pill">💰 نقطك: <span id="total">0</span></span><span class="pill">⭐ فصول خلصتها: <span id="done">0</span>/5</span><div id="story" style="font-size:16px;line-height:1.7;margin:10px 0;min-height:80px"></div><div id="gameArea"></div><div id="choices"></div><button onclick="showMap()" style="background:#333">🗺️ خريطة المغامرة</button> <a href="index.html" style="font-size:13px">🏠 الرئيسية</a></div>
+<script>
+let progress=+localStorage.getItem('codyStory')||0;
+let chapters=[
+{id:0,title:'🌳 الفصل 1 - الغابة',story:'كودي 🦁 كان بيلعب في الغابة وفجأة تاه! والوحوش 👹 محاوطاه! لازم يهرب بسرعة! دوس على الطريق الصح عشان يهرب!',game:'forest',win:'🎉 هربت من الغابة! كودي شاطر!'},
+{id:1,title:'🏜️ الفصل 2 - الصحراء',story:'كودي وصل الصحراء وهو عطشان جداً! 🥵 والجمل 🐪 بيجري وراه! لازم يلم 3 أزايز مية قبل ما الجمل يمسكه!',game:'desert',win:'🎉 عديت الصحراء! شربت مية وارتحت!'},
+{id:2,title:'🌊 الفصل 3 - البحر',story:'كودي لازم يعدي البحر! بس القرش 🦈 مستنيه! اختار المركب الصح اللي يوصلك من غير ما القرش ياكلك!',game:'sea',win:'🎉 عديت البحر! القرش معرفش يمسكك!'},
+{id:3,title:'⛰️ الفصل 4 - الجبل',story:'كودي طالع الجبل والتلج ❄️ بيقع عليه! لازم تنط من فوق التلج وتوصل للقمة!',game:'mountain',win:'🎉 وصلت قمة الجبل! شايف بيتك من هنا!'},
+{id:4,title:'🏠 الفصل 5 - البيت',story:'أخيراً! كودي شايف بيته! 🏠 كل صحابه مستنيينه بحفلة! 🎉 دوس على البيت عشان توصل!',game:'home',win:'🎉🎉 وصلت البيت! كودي رجع! انت بطل حقيقي! 👑'}
+];
+function savePoints(p){let t=(+localStorage.getItem('codyTotal')||0)+p;localStorage.setItem('codyTotal',t);document.getElementById('total').innerText=t;}
+function showMap(){let s=document.getElementById('story');s.innerHTML='<b>🗺️ خريطة المغامرة</b><br>';let ch=document.getElementById('choices');ch.innerHTML='';chapters.forEach((c,i)=>{let b=document.createElement('button');b.innerText=(i<=progress?'🔓 ':'🔒 ')+c.title+(i<progress?' ✅':'');b.className=i>progress?'locked':'';b.onclick=()=>{if(i<=progress)playChapter(i)};ch.appendChild(b);});document.getElementById('gameArea').innerHTML='';}
+function playChapter(i){let c=chapters[i];document.getElementById('story').innerHTML='<b>'+c.title+'</b><br>'+c.story;let g=document.getElementById('gameArea');let ch=document.getElementById('choices');ch.innerHTML='';
+if(c.game=='forest'){g.innerHTML='<div class="big">🦁</div><p>اختار الطريق الصح!</p>';['🌳 طريق الشجر','🪨 طريق الصخور','🌸 طريق الورد'].forEach((t,idx)=>{let b=document.createElement('button');b.className='opt';b.innerText=t;b.onclick=()=>{if(idx==2){winChapter(i)}else{document.getElementById('story').innerText='😱 أووبس! الوحش هنا! جرب طريق تاني!';}};ch.appendChild(b);});}
+if(c.game=='desert'){let count=0;g.innerHTML='<div class="big">🦁🥵</div><p>دوس على أزايز المية! جمعت: <span id="wc">0</span>/3</p>';for(let k=0;k<5;k++){let b=document.createElement('button');b.innerText=k==1||k==3?'💧':'🐪';b.onclick=()=>{if(b.innerText=='💧'){count++;document.getElementById('wc').innerText=count;if(count>=3)winChapter(i);}else{document.getElementById('story').innerText='🐪 الجمل مسكك! حاول تاني!';playChapter(i);}};ch.appendChild(b);}}
+if(c.game=='sea'){g.innerHTML='<div class="big">🦁🚤</div><p>اختار المركب!</p>';['🚤 مركب صغير','⛵ مركب شراعي','🛟 عوامة'].forEach((t,idx)=>{let b=document.createElement('button');b.className='opt';b.innerText=t;b.onclick=()=>{if(idx==1){winChapter(i)}else{document.getElementById('story').innerText='🦈 القرش خرم المركب! جرب واحد تاني!';}};ch.appendChild(b);});}
+if(c.game=='mountain'){let jumps=0;g.innerHTML='<div class="big">🦁⛰️</div><p>دوس نط 5 مرات عشان توصل القمة! نطيت: <span id="jc">0</span>/5</p>';let b=document.createElement('button');b.innerText='🦘 نط!';b.style.padding='16px 40px';b.style.fontSize='22px';b.onclick=()=>{jumps++;document.getElementById('jc').innerText=jumps;if(jumps>=5)winChapter(i);};ch.appendChild(b);}
+if(c.game=='home'){g.innerHTML='<div class="big">🦁</div><p>دوس على البيت!</p>';let b=document.createElement('button');b.innerText='🏠 البيت';b.style.fontSize='28px';b.style.padding='16px 40px';b.onclick=()=>winChapter(i);ch.appendChild(b);}
+}
+function winChapter(i){let c=chapters[i];savePoints(50);document.getElementById('story').innerHTML='🎉 '+c.win+'<br>+50 نقطة!';document.getElementById('gameArea').innerHTML='<div class="big">🎉🦁🎉</div>';document.getElementById('choices').innerHTML='';if(i==progress){progress++;localStorage.setItem('codyStory',progress);document.getElementById('done').innerText=progress;}if(i>=4){document.getElementById('story').innerHTML+='<br><br>👑 ختمت اللعبة كلها! انت بطل كودي الحقيقي!';let b=document.createElement('button');b.innerText='🔄 العب من الأول';b.onclick=()=>{progress=0;localStorage.setItem('codyStory',0);document.getElementById('done').innerText=0;showMap();};document.getElementById('choices').appendChild(b);}else{let b=document.createElement('button');b.innerText='➡️ الفصل اللي بعده';b.onclick=()=>playChapter(i+1);document.getElementById('choices').appendChild(b);}}
+document.getElementById('total').innerText=+localStorage.getItem('codyTotal')||0;document.getElementById('done').innerText=progress;showMap();
+</script>
+</body>
+</html>
