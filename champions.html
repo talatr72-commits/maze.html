@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>أبطال كودي</title>
+<style>*{box-sizing:border-box;font-family:'Segoe UI',sans-serif}body{margin:0;background:#FFF8E1;text-align:center;padding:10px}.header{background:linear-gradient(135deg,#FFD700,#FF9800);color:#333;padding:14px;border-radius:0 0 20px 20px}.header h1{margin:0;font-size:26px}.card{background:#fff;max-width:400px;margin:12px auto;padding:12px;border-radius:18px;box-shadow:0 3px 10px rgba(0,0,0,.1)}table{width:100%;border-collapse:collapse}td{padding:10px;border-bottom:1px solid #eee;font-size:16px;font-weight:bold}td:first-child{text-align:right}td:last-child{color:#FF9800}.btn{border:none;padding:12px 24px;border-radius:14px;font-size:17px;font-weight:bold;background:#FF9800;color:#fff;cursor:pointer;margin:6px}</style>
+</head>
+<body>
+<div class="header"><h1>🏆 أبطال كودي 🦁</h1><p>أعلى نقط جبتها في كل لعبة!</p></div>
+<div class="card"><div style="font-size:40px">👑</div><div style="font-size:20px;font-weight:bold">مجموع نقطك: <span id="total" style="color:#FF9800">0</span> 💰</div><p id="rank" style="font-weight:bold;color:#4CAF50"></p><table id="tbl"></table><button class="btn" onclick="location.reload()">🔄 حدث</button><br><a href="index.html">🏠 الرئيسية</a></div>
+<script>
+let games=[['🐍 ثعبان','best_snake'],['🥔 سباق','best_race'],['🦁 طاير','best_fly'],['👻 ذاكرة','best_memory'],['🍕 بيتزا','best_pizza'],['🦖 ديناصورات','best_dino'],['🧠 أسئلة','best_quiz'],['🎣 صيد','best_fish']];
+let total=+localStorage.getItem('codyTotal')||0;document.getElementById('total').innerText=total;
+let html='';let bestName='';let bestScore=0;games.forEach(g=>{let s=+localStorage.getItem(g[1])||0;if(s>bestScore){bestScore=s;bestName=g[0];}html+='<tr><td>'+g[0]+'</td><td>'+s+' ⭐</td></tr>';});
+document.getElementById('tbl').innerHTML=html;
+document.getElementById('rank').innerText=bestScore>0?'🏅 أحسن لعبة عندك: '+bestName+' ('+bestScore+')':'العب أي لعبة الأول عشان تظهر هنا!';
+</script>
+</body>
+</html>
