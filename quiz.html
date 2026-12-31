@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>أسئلة كودي</title>
+<style>*{box-sizing:border-box;font-family:'Segoe UI',sans-serif}body{margin:0;background:#EDE7F6;text-align:center;padding:6px;overflow:hidden;height:100vh}.header{background:linear-gradient(135deg,#7B1FA2,#AB47BC);color:#fff;padding:8px;border-radius:0 0 16px 16px}.header h1{margin:0;font-size:22px}.card{background:#fff;max-width:380px;margin:8px auto;padding:12px;border-radius:16px;box-shadow:0 3px 10px rgba(0,0,0,.1)}button{border:none;padding:12px;width:100%;border-radius:12px;font-size:17px;font-weight:bold;cursor:pointer;margin:5px 0;background:#EDE7F6;color:#333}.pill{background:#EDE7F6;border-radius:20px;padding:4px 10px;font-weight:bold;display:inline-block;margin:2px;font-size:14px}#q{font-size:20px;font-weight:bold;margin:12px 0;min-height:50px}</style>
+</head>
+<body>
+<div class="header"><h1>🧠 أسئلة كودي المضحكة</h1><p>جاوب صح قبل ما الوحش يضحك عليك!</p></div>
+<div class="card"><span class="pill">⭐ <span id="score">0</span></span><span class="pill">💰 كلي: <span id="total">0</span></span><span class="pill">❤️ <span id="life">3</span></span><span class="pill">سؤال <span id="num">0</span>/10</span><div id="msg" style="font-weight:bold;font-size:14px;margin:6px">دوس ابدأ!</div><button onclick="start()" style="background:#7B1FA2;color:#fff">▶ ابدأ</button><div id="q"></div><div id="opts"></div><a href="index.html" style="font-size:13px">🏠 الرئيسية</a></div>
+<script>
+let qs=[{q:'البطاطساية بتجري ليه؟ 🥔',o:['عشان الكاتشب بيجري وراها','عشان بتلعب رياضة','عشان الجمل عايز ياكلها'],a:0},{q:'كودي بيحب ياكل ايه؟ 🦁',o:['بيتزا','جزر','سمك'],a:0},{q:'كم رجل للعنكبوت؟ 🕷️',o:['6','8','10'],a:1},{q:'ايه اللي بيطلع في السما بالليل؟ 🌙',o:['الشمس','القمر','البطاطس'],a:1},{q:'السمكة بتعيش فين؟ 🐟',o:['في المية','في الشجرة','في السحاب'],a:0},{q:'2 + 3 = ؟',o:['4','5','6'],a:1},{q:'ايه لون الموز؟ 🍌',o:['أحمر','أصفر','أخضر'],a:1},{q:'مين أسرع؟ 🐢🐇',o:['السلحفاة','الأرنب','كودي'],a:1},{q:'البقرة بتقول ايه؟ 🐄',o:['مووو','مياو','هوهو'],a:0},{q:'كودي لونه ايه؟',o:['أصفر وبني','أخضر','أزرق'],a:0}];
+let idx=0,score=0,life=3,playing=false;
+function savePoints(p){let t=(+localStorage.getItem('codyTotal')||0)+p;localStorage.setItem('codyTotal',t);document.getElementById('total').innerText=t;localStorage.setItem('best_quiz',Math.max(+localStorage.getItem('best_quiz')||0,score));}
+function start(){idx=0;score=0;life=3;playing=true;document.getElementById('score').innerText=0;document.getElementById('total').innerText=+localStorage.getItem('codyTotal')||0;document.getElementById('life').innerText=3;show();}
+function show(){if(idx>=qs.length){playing=false;document.getElementById('msg').innerText='🎉 خلصت! جبت '+score+' - دوس ابدأ تاني';document.getElementById('q').innerText='';document.getElementById('opts').innerHTML='';return;}document.getElementById('num').innerText=idx+1;let cur=qs[idx];document.getElementById('q').innerText=cur.q;let o=document.getElementById('opts');o.innerHTML='';cur.o.forEach((txt,i)=>{let b=document.createElement('button');b.innerText=txt;b.onclick=()=>answer(i);o.appendChild(b);});}
+function answer(i){if(!playing)return;let cur=qs[idx];if(i==cur.a){score+=20;savePoints(20);document.getElementById('score').innerText=score;document.getElementById('msg').innerText='🎉 صح! +20';}else{life--;document.getElementById('life').innerText=life;document.getElementById('msg').innerText='😂 غلط! الوحش بيضحك 👹';if(life<=0){playing=false;document.getElementById('msg').innerText='💥 خلصت قلوبك! جبت '+score;document.getElementById('q').innerText='';document.getElementById('opts').innerHTML='';return;}}idx++;setTimeout(show,700);}
+document.getElementById('total').innerText=+localStorage.getItem('codyTotal')||0;
+</script>
+</body>
+</html>
