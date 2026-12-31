@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>متاهة كودي</title>
+<style>*{box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}body{margin:0;background:#E8F5E9;text-align:center;padding:10px}.header{background:linear-gradient(135deg,#FF9800,#F57C00);color:white;padding:12px;border-radius:0 0 20px 20px}.header h1{margin:0;font-size:24px}.card{background:white;max-width:400px;margin:12px auto;padding:12px;border-radius:18px;box-shadow:0 3px 10px rgba(0,0,0,.1)}#grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:380px;margin:10px auto;background:#4E342E;padding:8px;border-radius:16px;direction:ltr}.cell{aspect-ratio:1;background:#FFF8E1;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:26px}.cell.wall{background:#5D4037}.cell.apple{background:#FFEB3B}.cell.home{background:#C8E6C9;border:3px solid #2E7D32}.cell.hero{background:#A5D6A7!important;border:3px solid #1B5E20}.btn{border:none;padding:14px 18px;border-radius:14px;font-size:18px;font-weight:bold;cursor:pointer;margin:4px;color:white}.b-blue{background:#2196F3}.b-green{background:#43A047}.b-orange{background:#FB8C00}.pill{background:#FFF3E0;border-radius:20px;padding:6px 12px;font-weight:bold;margin:3px;display:inline-block}</style>
+</head>
+<body>
+<div class="header"><h1>🌀 متاهة كودي 🦁</h1><p>وصل كودي للبيت ولم التفاح!</p></div>
+<div class="card"><span class="pill">🍎 <span id="apples">0</span> / 3</span><span class="pill">⭐ <span id="stars">0</span></span><span class="pill">المرحلة <span id="lvl">1</span> / 10</span><div id="grid"></div><div id="msg" style="font-weight:bold;color:#2E7D32;min-height:24px">وصل كودي للبيت 🏠</div></div>
+<div><button class="btn b-blue" onclick="move(-1,0)">⬆️</button><br><button class="btn b-blue" onclick="move(0,-1)">⬅️</button><button class="btn b-blue" onclick="move(0,1)">➡️</button><br><button class="btn b-blue" onclick="move(1,0)">⬇️</button></div>
+<div style="margin-top:8px"><button class="btn b-green" onclick="nextLevel()">اللي بعده ➡️</button><button class="btn b-orange" onclick="resetLevel()">🔄 من الأول</button></div>
+<script>
+let levels=[{map:[[0,1,0,0,0,1,0],[0,1,0,1,0,1,0],[0,0,0,1,0,0,0],[1,1,0,1,1,1,0],[0,0,0,0,0,1,0],[0,1,1,1,0,1,0],[0,0,0,0,0,0,3]],start:[0,0],apples:[[0,4],[2,6],[4,0]]},{map:[[0,0,1,0,0,0,0],[1,0,1,0,1,1,0],[0,0,0,0,0,1,0],[0,1,1,1,0,1,0],[0,0,0,1,0,0,0],[1,1,0,1,1,1,0],[0,0,0,0,0,0,3]],start:[0,0],apples:[[0,3],[3,0],[4,6]]}];
+for(let i=2;i<10;i++){let m=[];for(let r=0;r<7;r++){let row=[];for(let c=0;c<7;c++){row.push(Math.random()<0.25?1:0);}m.push(row);}m[0][0]=0;m[6][6]=3;m[0][1]=0;m[1][0]=0;m[5][6]=0;m[6][5]=0;levels.push({map:m,start:[0,0],apples:[[1,2],[3,4],[5,1]]});}
+let cur=0,pos=[0,0],got=[],stars=0;
+function draw(){let L=levels[cur];document.getElementById('lvl').innerText=cur+1;document.getElementById('apples').innerText=got.length;let g=document.getElementById('grid');g.innerHTML='';for(let r=0;r<7;r++)for(let c=0;c<7;c++){let d=document.createElement('div');d.className='cell';if(L.map[r][c]==1){d.classList.add('wall');d.innerText='🧱';}else if(L.map[r][c]==3){d.classList.add('home');d.innerText='🏠';}else if(r==pos[0]&&c==pos[1]){d.classList.add('hero');d.innerText='🦁';}else if(L.apples.some(a=>a[0]==r&&a[1]==c)&&!got.some(a=>a[0]==r&&a[1]==c)){d.classList.add('apple');d.innerText='🍎';}g.appendChild(d);}}
+function move(dr,dc){let L=levels[cur];let nr=pos[0]+dr,nc=pos[1]+dc;if(nr<0||nr>6||nc<0||nc>6)return;if(L.map[nr][nc]==1){document.getElementById('msg').innerText='💥 حيطة! جرب طريق تاني';return;}pos=[nr,nc];if(L.apples.some(a=>a[0]==nr&&a[1]==nc)&&!got.some(a=>a[0]==nr&&a[1]==nc)){got.push([nr,nc]);document.getElementById('msg').innerText='🍎 برافو! خدت تفاحة';}if(L.map[nr][nc]==3){stars+=3;document.getElementById('stars').innerText=stars;document.getElementById('msg').innerText='🎉 وصلت البيت! برافو!';setTimeout(()=>{if(cur<9){cur++;resetLevel();}else{alert('🏆 خلصت كل المتاهات!');cur=0;resetLevel();}},1000);}draw();}
+function resetLevel(){pos=[...levels[cur].start];got=[];document.getElementById('msg').innerText='وصل كودي للبيت 🏠';draw();}
+function nextLevel(){if(cur<9){cur++;resetLevel();}}
+draw();
+</script>
+</body>
+</html>
