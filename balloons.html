@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>بالونات كودي</title>
+<style>*{box-sizing:border-box;font-family:'Segoe UI',sans-serif}body{margin:0;background:#E3F2FD;text-align:center;padding:10px}.header{background:linear-gradient(135deg,#EC407A,#AB47BC);color:white;padding:12px;border-radius:0 0 20px 20px}.header h1{margin:0}.card{background:white;max-width:400px;margin:12px auto;padding:12px;border-radius:18px;box-shadow:0 3px 10px rgba(0,0,0,.1)}#area{height:380px;background:linear-gradient(#B3E5FC,#E1F5FE);border-radius:16px;position:relative;overflow:hidden}.balloon{position:absolute;font-size:55px;cursor:pointer;transition:.2s}.balloon:active{transform:scale(1.3)}.btn{border:none;padding:14px 20px;border-radius:14px;font-size:18px;font-weight:bold;cursor:pointer;margin:4px;color:white}.b-green{background:#43A047}.b-orange{background:#FB8C00}.pill{background:#FFF3E0;border-radius:20px;padding:6px 12px;font-weight:bold;display:inline-block;margin:3px}</style>
+</head>
+<body>
+<div class="header"><h1>🎈 بالونات كودي 🦁</h1><p>فرقع البالونات الصح واوعى الوحش!</p></div>
+<div class="card"><span class="pill">⭐ النقاط: <span id="score">0</span></span><span class="pill">❤️ <span id="life">3</span></span><div id="area"></div><div id="msg" style="font-weight:bold;color:#D81B60;min-height:24px">دوس ابدأ!</div><button class="btn b-green" onclick="start()">▶️ ابدأ اللعب</button><button class="btn b-orange" onclick="location.reload()">🔄 من الأول</button></div>
+<script>
+let score=0,life=3,playing=false,timer;
+function start(){if(playing)return;playing=true;score=0;life=3;document.getElementById('score').innerText=0;document.getElementById('life').innerText=3;document.getElementById('msg').innerText='فرقع 🎈 و 🍎 و 🦁 وسيب 👾';timer=setInterval(spawn,900);}
+function spawn(){if(!playing)return;let a=document.getElementById('area');if(a.children.length>6)return;let b=document.createElement('div');let r=Math.random();b.className='balloon';if(r<0.6){b.innerText='🎈';b.dataset.p=10;}else if(r<0.75){b.innerText='🍎';b.dataset.p=20;}else if(r<0.88){b.innerText='🦁';b.dataset.p=50;}else{b.innerText='👾';b.dataset.p=-1;}b.style.left=Math.random()*80+'%';b.style.bottom='-60px';a.appendChild(b);let y=-60;let up=setInterval(()=>{y+=3;b.style.bottom=y+'px';if(y>400){clearInterval(up);b.remove();}},30);b.onclick=()=>{if(b.dataset.p==-1){life--;document.getElementById('life').innerText=life;document.getElementById('msg').innerText='💥 اووووف! فرقعت الوحش!';if(life<=0){endGame();}}else{score+=parseInt(b.dataset.p);document.getElementById('score').innerText=score;document.getElementById('msg').innerText='🎉 برافو! +'+b.dataset.p;}clearInterval(up);b.remove();};}
+function endGame(){playing=false;clearInterval(timer);document.getElementById('msg').innerText='🏁 خلصت! جبت '+score+' نقطة!';alert('🎉 برافو! جبت '+score+' نقطة!');}
+</script>
+</body>
+</html>
