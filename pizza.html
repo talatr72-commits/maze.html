@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>بيتزا كودي</title>
+<style>*{box-sizing:border-box;font-family:'Segoe UI',sans-serif}body{margin:0;background:#FFF3E0;text-align:center;padding:6px;overflow:hidden;height:100vh}.header{background:linear-gradient(135deg,#FF5722,#FF9800);color:#fff;padding:8px;border-radius:0 0 16px 16px}.header h1{margin:0;font-size:22px}.card{background:#fff;max-width:380px;margin:6px auto;padding:8px;border-radius:16px;box-shadow:0 3px 10px rgba(0,0,0,.1)}canvas{background:#FFE0B2;border-radius:10px;max-width:100%;border:3px solid #FF9800;display:block;margin:6px auto}button{border:none;padding:10px 18px;border-radius:12px;font-size:17px;font-weight:bold;cursor:pointer;margin:3px;background:#FF5722;color:#fff}.pill{background:#FFE0B2;border-radius:20px;padding:4px 10px;font-weight:bold;display:inline-block;margin:2px;font-size:14px}</style>
+</head>
+<body>
+<div class="header"><h1>🍕 بيتزا كودي</h1><p>وصلها سخنة قبل ما تبرد!</p></div>
+<div class="card"><span class="pill">⭐ <span id="score">0</span></span><span class="pill">💰 كلي: <span id="total">0</span></span><span class="pill">❤️ <span id="life">3</span></span><div id="msg" style="font-weight:bold;font-size:14px;margin:4px">دوس ابدأ ووصل البيتزا!</div><button onclick="start()">▶ ابدأ</button><canvas id="c" width="300" height="250"></canvas><div style="direction:ltr;display:flex;justify-content:center;gap:8px"><button onclick="move(-1)">⬅️</button><button onclick="move(1)">➡️</button></div><a href="index.html" style="font-size:13px">🏠 الرئيسية</a></div>
+<script>
+let cv=document.getElementById('c'),ctx=cv.getContext('2d'),px=140,score=0,life=3,iv,items=[],playing=false;
+function savePoints(p){let t=(+localStorage.getItem('codyTotal')||0)+p;localStorage.setItem('codyTotal',t);document.getElementById('total').innerText=t;localStorage.setItem('best_pizza',Math.max(+localStorage.getItem('best_pizza')||0,score));}
+function draw(){ctx.fillStyle='#FFE0B2';ctx.fillRect(0,0,300,250);ctx.fillStyle='#fff';ctx.fillRect(145,0,10,250);ctx.font='28px Arial';items.forEach(it=>ctx.fillText(it.e,it.x,it.y));ctx.font='34px Arial';ctx.fillText('🛵',px,220);ctx.font='16px Arial';ctx.fillText('🍕',px+5,200);}
+function start(){px=140;score=0;life=3;items=[];playing=true;document.getElementById('score').innerText=0;document.getElementById('total').innerText=+localStorage.getItem('codyTotal')||0;document.getElementById('life').innerText=3;document.getElementById('msg').innerText='وصل البيتزا سخنة! 🍕💨';clearInterval(iv);iv=setInterval(step,30);}
+function move(d){px=Math.max(10,Math.min(260,px+d*40));}
+function step(){if(!playing)return;if(Math.random()<0.05){let t=Math.random();let e=t<0.5?'🏠':t<0.8?'🧊':'🚧';items.push({e,x:Math.random()*260,y:-20});}items.forEach(it=>it.y+=3.5+score/200);items=items.filter(it=>it.y<260);let hit=items.findIndex(it=>Math.abs(it.y-200)<30&&Math.abs(it.x-px)<30);if(hit!=-1){let it=items[hit];items.splice(hit,1);if(it.e=='🏠'){score+=20;savePoints(20);document.getElementById('score').innerText=score;document.getElementById('msg').innerText='🎉 وصلتها سخنة! +20';}else if(it.e=='🧊'){score=Math.max(0,score-5);document.getElementById('score').innerText=score;document.getElementById('msg').innerText='🧊 بردت شوية!';}else{life--;document.getElementById('life').innerText=life;document.getElementById('msg').innerText='🚧 خبطت في مطب!';if(life<=0){playing=false;clearInterval(iv);document.getElementById('msg').innerText='💥 الموتوسيكل باظ! جبت '+score;}}}draw();}
+document.getElementById('total').innerText=+localStorage.getItem('codyTotal')||0;draw();
+</script>
+</body>
+</html>
