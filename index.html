@@ -2,6 +2,8 @@
 <html lang="ar" dir="rtl">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>عالم كودي 🦁</title>
 <style>*{box-sizing:border-box;font-family:'Segoe UI',sans-serif}body{margin:0;background:linear-gradient(#FFE082,#FFCC80);min-height:100vh;text-align:center;padding:0 10px 20px}body.dark{background:#263238}.header{background:linear-gradient(135deg,#FF9800,#FF5722);color:#fff;padding:16px 10px;border-radius:0 0 24px 24px}.header h1{margin:0;font-size:32px}.stats{background:#fff;max-width:900px;margin:12px auto;padding:10px;border-radius:16px;display:flex;justify-content:space-around;box-shadow:0 3px 10px rgba(0,0,0,.1)}body.dark .stats,body.dark .game{background:#37474F;color:#fff}.stat b{display:block;font-size:20px;color:#FF5722}.stat span{font-size:12px;color:#888}.grid{max-width:900px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(min-width:700px){.grid{grid-template-columns:1fr 1fr 1fr 1fr}}.game{background:#fff;border-radius:18px;padding:14px 8px;text-decoration:none;color:#333;box-shadow:0 3px 10px rgba(0,0,0,.1);font-weight:bold;font-size:15px;line-height:1.4}.game span{font-size:34px;display:block}.game small{font-weight:normal;font-size:12px;color:#888}input{width:100%;max-width:900px;padding:12px;border-radius:14px;border:none;outline:none;margin:10px 0;font-size:15px;text-align:center}button{border:none;padding:9px 16px;border-radius:12px;font-weight:bold;cursor:pointer;background:#333;color:#fff;margin:2px}</style>
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#FF9800">
 </head>
 <body>
 <div class="header"><h1>🦁 عالم كودي 🎮</h1><p>العب واجمع نقط وابني مدينتك!</p><button onclick="toggleDark()">🌙 ليل / نهار</button> <button onclick="changeName()">✏️ <span id="nameBtn">غير اسمك</span></button></div>
@@ -42,5 +44,8 @@ function toggleDark(){document.body.classList.toggle('dark');localStorage.setIte
 function changeName(){let n=prompt('اكتب اسمك:',name);if(n){localStorage.setItem('codyName',n);location.reload();}}
 function filterGames(){let v=document.getElementById('search').value;document.querySelectorAll('.game').forEach(g=>{g.style.display=g.dataset.name.includes(v)?'':'none';});}
 </script>
+ <script>
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}
+</script> 
 </body>
 </html>
