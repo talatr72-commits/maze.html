@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>أسئلة 2 لاعب</title>
+<style>*{box-sizing:border-box;font-family:'Segoe UI',sans-serif}body{margin:0;background:#FFF8E1;text-align:center;padding:10px}.header{background:linear-gradient(135deg,#9C27B0,#673AB7);color:#fff;padding:12px;border-radius:0 0 20px 20px}.card{background:#fff;max-width:420px;margin:10px auto;padding:14px;border-radius:18px;box-shadow:0 3px 10px rgba(0,0,0,.1)}.opt{width:100%;padding:12px;margin:5px 0;border:none;border-radius:12px;font-size:16px;font-weight:bold;cursor:pointer;background:#F3E5F5}.p1{color:#2196F3}.p2{color:#F44336}</style>
+</head>
+<body>
+<div class="header"><h1>🧠 أسئلة 2 لاعب 👥</h1><p>مين أذكى؟</p></div>
+<div class="card"><div style="font-size:20px;font-weight:bold"><span class="p1">🔵 كودي: <span id="s1">0</span></span> | <span class="p2">🔴 تيمو: <span id="s2">0</span></span></div><div id="turn" style="font-weight:bold;margin:8px;color:#9C27B0">دور 🔵 كودي</div><div id="q" style="font-size:20px;font-weight:bold;margin:12px;min-height:50px">دوس ابدأ!</div><div id="opts"></div><button onclick="nextQ()" style="background:#333;color:#fff;padding:10px 24px;border:none;border-radius:12px;font-weight:bold">▶ ابدأ</button><br><br><a href="index.html">🏠 الرئيسية</a></div>
+<script>
+let qs=[{q:'كم رجل للقطة؟',a:['2','4','6'],c:1},{q:'ما لون الموز؟',a:['أحمر','أصفر','أزرق'],c:1},{q:'كم يوم في الأسبوع؟',a:['5','6','7'],c:2},{q:'ما هو أكبر حيوان؟',a:['فيل','حوت','أسد'],c:1},{q:'كم عين للإنسان؟',a:['1','2','3'],c:1},{q:'ما عاصمة مصر؟',a:['القاهرة','الجيزة','أسوان'],c:0},{q:'كم لون في قوس قزح؟',a:['5','7','9'],c:1},{q:'ما أسرع حيوان؟',a:['فهد','حصان','أرنب'],c:0}];
+let s1=0,s2=0,turn=1,qi=0,used=[];
+function nextQ(){if(s1>=5||s2>=5){document.getElementById('q').innerText=(s1>s2?'🔵 كودي كسب! 🎉':'🔴 تيمو كسب! 🎉');document.getElementById('opts').innerHTML='';return;}let idx;do{idx=Math.floor(Math.random()*qs.length);}while(used.includes(idx)&&used.length<qs.length);used.push(idx);qi=idx;let qq=qs[qi];document.getElementById('q').innerText=qq.q;document.getElementById('turn').innerText='دور '+(turn==1?'🔵 كودي':'🔴 تيمو');let o=document.getElementById('opts');o.innerHTML='';qq.a.forEach((txt,i)=>{let b=document.createElement('button');b.className='opt';b.innerText=txt;b.onclick=()=>{if(i==qq.c){if(turn==1){s1++;document.getElementById('s1').innerText=s1;}else{s2++;document.getElementById('s2').innerText=s2;}document.getElementById('q').innerText='✅ صح! +1';}else{document.getElementById('q').innerText='❌ غلط! الإجابة: '+qq.a[qq.c];}turn=turn==1?2:1;setTimeout(nextQ,1200);};o.appendChild(b);});}
+</script>
+</body>
+</html>
