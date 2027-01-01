@@ -1,36 +1,38 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>ألعاب كودي</title>
-<style>*{box-sizing:border-box;font-family:'Segoe UI',sans-serif}body{margin:0;background:#FFF8E1;text-align:center;padding:10px;transition:.3s}body.dark{background:#263238;color:#fff}.header{background:linear-gradient(135deg,#FF9800,#F57C00);color:white;padding:18px;border-radius:0 0 25px 25px}.header h1{margin:0;font-size:26px}.card{background:white;max-width:400px;margin:12px auto;padding:14px;border-radius:20px;box-shadow:0 4px 12px rgba(0,0,0,.12)}body.dark .card{background:#37474F;color:#fff}body.dark a.game{color:#fff}a.game{display:block;text-decoration:none;color:#333;background:#FFF3E0;border:2px solid #FFE0B2;border-radius:18px;padding:14px;margin:10px 0;font-size:19px;font-weight:bold}a.game span{font-size:32px;display:block}.g1{background:#E8F5E9;border-color:#A5D6A7}.g2{background:#E3F2FD;border-color:#90CAF9}.g3{background:#FCE4EC;border-color:#F48FB1}.g4{background:#FFF3E0;border-color:#FFCC80}.g5{background:#F3E5F5;border-color:#CE93D8}.g6{background:#E0F2F1;border-color:#80CBC4}.g7{background:#E3F2FD;border-color:#42A5F5}.g8{background:#FFF9C4;border-color:#FFD700}.pill{background:#FFE0B2;border-radius:20px;padding:6px 12px;font-weight:bold;display:inline-block;margin:3px}button{border:none;padding:10px 16px;border-radius:12px;font-weight:bold;cursor:pointer;background:#333;color:#fff}</style>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>عالم كودي 🦁</title>
+<style>*{box-sizing:border-box;font-family:'Segoe UI',sans-serif}body{margin:0;background:linear-gradient(#FFE082,#FFCC80);min-height:100vh;text-align:center;padding:0 10px 20px}body.dark{background:#263238}.header{background:linear-gradient(135deg,#FF9800,#FF5722);color:#fff;padding:16px 10px;border-radius:0 0 24px 24px}.header h1{margin:0;font-size:32px}.stats{background:#fff;max-width:900px;margin:12px auto;padding:10px;border-radius:16px;display:flex;justify-content:space-around;box-shadow:0 3px 10px rgba(0,0,0,.1)}body.dark .stats,body.dark .game{background:#37474F;color:#fff}.stat b{display:block;font-size:20px;color:#FF5722}.stat span{font-size:12px;color:#888}.grid{max-width:900px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(min-width:700px){.grid{grid-template-columns:1fr 1fr 1fr 1fr}}.game{background:#fff;border-radius:18px;padding:14px 8px;text-decoration:none;color:#333;box-shadow:0 3px 10px rgba(0,0,0,.1);font-weight:bold;font-size:15px;line-height:1.4}.game span{font-size:34px;display:block}.game small{font-weight:normal;font-size:12px;color:#888}input{width:100%;max-width:900px;padding:12px;border-radius:14px;border:none;outline:none;margin:10px 0;font-size:15px;text-align:center}button{border:none;padding:9px 16px;border-radius:12px;font-weight:bold;cursor:pointer;background:#333;color:#fff;margin:2px}</style>
 </head>
 <body>
-<div class="header"><h1>🦁 ألعاب كودي 🎮</h1><p id="welcome">أهلا بيك يا بطل!</p><button onclick="toggleDark()">🌙 ليل / نهار</button> <button onclick="changeName()">✏️ غير اسمك</button></div>
-<div class="card"><span class="pill">💰 نقطك الكلية: <span id="total">0</span></span><span class="pill">🏆 أعلى سكور: <span id="best">0</span></span><span class="pill">💰 فلوس المدينة: <span id="coins">0</span></span><span class="pill">🏙️ مباني: <span id="buildings">0</span></span><div id="msg" style="font-size:13px;color:#888;margin-top:6px">العب أي لعبة وهتاخد نقط هنا!</div></div>
-<div class="card">
-<a class="game g7" href="city.html"><span>🏙️👑</span>مدينة كودي<br><small>ابني مدينتك وطورها!</small></a>
-<a class="game" href="story.html">🗺️ مغامرة كودي</a>  
-<a class="game g8" href="champions.html"><span>🏆</span>صفحة الأبطال<br><small>شوف انت بطل في ايه</small></a>
-<a class="game g1" href="farm.html"><span>🌾🦁</span>مزرعة كودي<br><small>ازرع واحصد وبيع</small></a>
-<a class="game g2" href="maze.html"><span>🌀</span>متاهة كودي<br><small>لم التفاح ووصل للبيت</small></a>
-<a class="game g3" href="balloons.html"><span>🎈</span>بالونات كودي<br><small>فرقع الصح وسيب الوحش</small></a>
-<a class="game g4" href="snake.html"><span>🐍🍕</span>ثعبان كودي المجنون<br><small>كل واتغير لونك!</small></a>
-<a class="game g2" href="race.html"><span>🥔🏜️</span>سباق البطاطس<br><small>اهرب من الجمال ولم الكاتشب</small></a>
-<a class="game g5" href="memory.html"><span>👻</span>ذاكرة الوحوش<br><small>الكروت بتهرب منك!</small></a>
-<a class="game g6" href="fly.html"><span>🦁🪽</span>كودي الطاير<br><small>لم النجوم واهرب من السحاب</small></a>
-<a class="game g4" href="pizza.html"><span>🍕🛵</span>بيتزا كودي<br><small>وصلها سخنة!</small></a>  
-<a class="game g5" href="dino.html"><span>🦖🦁</span>كودي ضد الديناصورات<br><small>اجري يا كودي!</small></a>  
-<a class="game g6" href="quiz.html"><span>🧠😂</span>أسئلة كودي<br><small>جاوب صح!</small></a>  
-<a class="game g7" href="fish.html"><span>🎣🦈</span>صياد كودي<br><small>اهرب من القرش!</small></a> 
-<a class="game" href="2player.html">👥 سباق 2 لاعب</a>  
+<div class="header"><h1>🦁 عالم كودي 🎮</h1><p>العب واجمع نقط وابني مدينتك!</p><button onclick="toggleDark()">🌙 ليل / نهار</button> <button onclick="changeName()">✏️ <span id="nameBtn">غير اسمك</span></button></div>
+<div class="stats"><div class="stat"><b id="total">0</b><span>💰 نقطك</span></div><div class="stat"><b id="coins">0</b><span>💰 فلوس المدينة</span></div><div class="stat"><b>16</b><span>🎮 لعبة</span></div></div>
+<input id="search" placeholder="🔍 دور على لعبة..." oninput="filterGames()">
+<div class="grid" id="grid">
+<a class="game" href="city.html" data-name="مدينة كودي"><span>🏙️</span>مدينة كودي<br><small>ابني مدينتك!</small></a>
+<a class="game" href="story.html" data-name="مغامرة قصة كودي"><span>🗺️</span>مغامرة كودي<br><small>5 فصول!</small></a>
+<a class="game" href="farm.html" data-name="مزرعة كودي"><span>🌾</span>المزرعة<br><small>ازرع وبيع</small></a>
+<a class="game" href="champions.html" data-name="ابطال"><span>🏆</span>الأبطال<br><small>شوف انت بطل في ايه</small></a>
+<a class="game" href="snake.html" data-name="ثعبان"><span>🐍</span>الثعبان<br><small>كل التفاح</small></a>
+<a class="game" href="race.html" data-name="سباق بطاطس"><span>🥔</span>سباق البطاطس<br><small>اهرب من الجمل</small></a>
+<a class="game" href="2player.html" data-name="2 لاعب سباق"><span>👥</span>سباق 2 لاعب<br><small>انت وصاحبك</small></a>
+<a class="game" href="quiz2.html" data-name="اسئلة 2 لاعب"><span>🧠</span>أسئلة 2 لاعب<br><small>مين أذكى؟</small></a>
+<a class="game" href="fly.html" data-name="طاير"><span>🦁</span>كودي الطاير<br><small>لم النجوم</small></a>
+<a class="game" href="memory.html" data-name="ذاكرة وحوش"><span>👻</span>ذاكرة الوحوش<br><small>احفظ بسرعة</small></a>
+<a class="game" href="maze.html" data-name="متاهة"><span>🧩</span>المتاهة<br><small>اهرب من الوحش</small></a>
+<a class="game" href="balloons.html" data-name="بالونات"><span>🎈</span>البالونات<br><small>فرقع الصح</small></a>
+<a class="game" href="pizza.html" data-name="بيتزا"><span>🍕</span>بيتزا كودي<br><small>وصلها سخنة</small></a>
+<a class="game" href="dino.html" data-name="ديناصورات"><span>🦖</span>ضد الديناصورات<br><small>اجري يا كودي</small></a>
+<a class="game" href="quiz.html" data-name="اسئلة"><span>🧠</span>أسئلة كودي<br><small>جاوب صح</small></a>
+<a class="game" href="fish.html" data-name="صيد سمك"><span>🎣</span>صياد كودي<br><small>اهرب من القرش</small></a>
 </div>
-<div class="card"><b>🏆 لوحة الشرف</b><div id="board" style="text-align:right;font-size:14px;margin-top:6px;line-height:1.8"></div><button onclick="resetAll()" style="background:red;margin-top:8px">🗑️ امسح النقط</button></div>
+<p style="font-size:13px;color:#666;margin-top:14px">💡 العب واجمع نقط ➡️ روح المدينة وحول نقطك لفلوس!</p>
 <script>
-let name=localStorage.getItem('codyName')||'بطل';
-function render(){document.getElementById('welcome').innerText='أهلا بيك يا '+name+'!';let total=+localStorage.getItem('codyTotal')||0;document.getElementById('total').innerText=total;document.getElementById('coins').innerText=+localStorage.getItem('codyCoins')||0;let city=JSON.parse(localStorage.getItem('codyCity')||'[]');document.getElementById('buildings').innerText=city.filter(p=>p).length;let games=[['🌾 مزرعة',+localStorage.getItem('best_farm')||0],['🌀 متاهة',+localStorage.getItem('best_maze')||0],['🎈 بالونات',+localStorage.getItem('best_balloons')||0],['🐍 ثعبان',+localStorage.getItem('best_snake')||0],['🥔 سباق',+localStorage.getItem('best_race')||0],['👻 ذاكرة',+localStorage.getItem('best_memory')||0],['🦁 طاير',+localStorage.getItem('best_fly')||0],['🍕 بيتزا',+localStorage.getItem('best_pizza')||0],['🦖 ديناصورات',+localStorage.getItem('best_dino')||0],['🧠 أسئلة',+localStorage.getItem('best_quiz')||0],['🎣 صيد',+localStorage.getItem('best_fish')||0]];let max=Math.max(...games.map(g=>g[1]));document.getElementById('best').innerText=max;document.getElementById('board').innerHTML=games.map(g=>g[0]+' : '+g[1]+' ⭐').join('<br>');if(localStorage.getItem('dark')=='1')document.body.classList.add('dark');}
+document.getElementById('total').innerText=+localStorage.getItem('codyTotal')||0;document.getElementById('coins').innerText=+localStorage.getItem('codyCoins')||0;
+let name=localStorage.getItem('codyName')||'بطل';document.getElementById('nameBtn').innerText='👋 '+name;
+if(localStorage.getItem('dark')=='1')document.body.classList.add('dark');
 function toggleDark(){document.body.classList.toggle('dark');localStorage.setItem('dark',document.body.classList.contains('dark')?'1':'0');}
-function changeName(){let n=prompt('اكتب اسمك:',name);if(n){name=n;localStorage.setItem('codyName',n);render();}}
-function resetAll(){if(confirm('تمسح كل النقط؟')){localStorage.removeItem('codyTotal');localStorage.removeItem('codyCoins');localStorage.removeItem('codyCity');['farm','maze','balloons','snake','race','memory','fly','pizza','dino','quiz','fish'].forEach(g=>localStorage.removeItem('best_'+g));render();}}
-render();
+function changeName(){let n=prompt('اكتب اسمك:',name);if(n){localStorage.setItem('codyName',n);location.reload();}}
+function filterGames(){let v=document.getElementById('search').value;document.querySelectorAll('.game').forEach(g=>{g.style.display=g.dataset.name.includes(v)?'':'none';});}
 </script>
 </body>
 </html>
