@@ -1,17 +1,26 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>2 لاعب</title>
-<style>*{box-sizing:border-box;font-family:'Segoe UI',sans-serif}body{margin:0;background:#FFF8E1;text-align:center;padding:10px}.header{background:linear-gradient(135deg,#E91E63,#9C27B0);color:#fff;padding:12px;border-radius:0 0 20px 20px}.card{background:#fff;max-width:420px;margin:10px auto;padding:12px;border-radius:18px;box-shadow:0 3px 10px rgba(0,0,0,.1)}.track{background:#eee;border-radius:12px;height:70px;margin:8px 0;position:relative;overflow:hidden}.racer{position:absolute;top:10px;left:0;font-size:40px;transition:left .1s}.btn{border:none;padding:18px;border-radius:14px;font-size:20px;font-weight:bold;cursor:pointer;color:#fff;width:45%}.p1{background:#2196F3}.p2{background:#F44336}</style>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"><title>2 لاعب</title>
+<style>*{box-sizing:border-box;font-family:'Segoe UI',sans-serif;-webkit-tap-highlight-color:transparent}body{margin:0;background:#FFF8E1;text-align:center;padding:10px;touch-action:none;user-select:none;-webkit-user-select:none;overscroll-behavior:none}.header{background:linear-gradient(135deg,#E91E63,#9C27B0);color:#fff;padding:12px;border-radius:0 0 20px 20px}.card{background:#fff;max-width:420px;margin:10px auto;padding:12px;border-radius:18px;box-shadow:0 3px 10px rgba(0,0,0,.1)}.track{background:#eee;border-radius:12px;height:70px;margin:8px 0;position:relative;overflow:hidden}.racer{position:absolute;top:10px;left:0;font-size:40px}.btn{border:none;padding:22px 10px;border-radius:14px;font-size:22px;font-weight:bold;cursor:pointer;color:#fff;width:48%;touch-action:none;user-select:none;-webkit-user-select:none}.btn:active{transform:scale(.93)}.p1{background:#2196F3}.p2{background:#F44336}.btns{display:flex;justify-content:space-between;gap:8px}</style>
 </head>
 <body>
 <div class="header"><h1>👥 سباق 2 لاعب 🏁</h1><p>اللي يدوس أسرع يكسب!</p></div>
-<div class="card"><div style="font-size:18px;font-weight:bold"><span style="color:#2196F3">🔵 اللاعب 1: <span id="s1">0</span></span> | <span style="color:#F44336">🔴 اللاعب 2: <span id="s2">0</span></span></div><div id="msg" style="font-weight:bold;margin:8px">دوس ابدأ ودوس كتير بسرعة!</div><button onclick="start()" style="background:#333;color:#fff;padding:12px 30px;border:none;border-radius:12px;font-size:18px;font-weight:bold">▶ ابدأ السباق</button><div class="track"><div class="racer" id="r1">🦁</div></div><div style="font-size:13px;color:#2196F3">🔵 لاعب 1 - كودي</div><div class="track"><div class="racer" id="r2">🐯</div></div><div style="font-size:13px;color:#F44336">🔴 لاعب 2 - تيمو</div><div style="display:flex;justify-content:space-between"><button class="btn p1" onclick="tap(1)">🔵 دوس!<br>لاعب 1</button><button class="btn p2" onclick="tap(2)">🔴 دوس!<br>لاعب 2</button></div><p style="font-size:13px">💡 واحد يمسك الموبايل من اليمين وواحد من الشمال!</p><a href="index.html">🏠 الرئيسية</a></div>
+<div class="card"><div style="font-size:18px;font-weight:bold"><span style="color:#2196F3">🔵 اللاعب 1: <span id="s1">0</span></span> | <span style="color:#F44336">🔴 اللاعب 2: <span id="s2">0</span></span></div><div id="msg" style="font-weight:bold;margin:8px">دوس ابدأ ودوس كتير بسرعة!</div><button onclick="start()" style="background:#333;color:#fff;padding:12px 30px;border:none;border-radius:12px;font-size:18px;font-weight:bold">▶ ابدأ السباق</button><div class="track"><div class="racer" id="r1">🦁</div></div><div style="font-size:13px;color:#2196F3">🔵 لاعب 1 - كودي</div><div class="track"><div class="racer" id="r2">🐯</div></div><div style="font-size:13px;color:#F44336">🔴 لاعب 2 - تيمو</div><div class="btns"><button class="btn p1" id="b1">🔵 دوس!<br>لاعب 1</button><button class="btn p2" id="b2">🔴 دوس!<br>لاعب 2</button></div><p style="font-size:13px">💡 واحد يمسك الموبايل من اليمين وواحد من الشمال - دوسوا مع بعض!</p><a href="index.html">🏠 الرئيسية</a></div>
 <script>
-let p1=0,p2=0,playing=false;
-function start(){p1=0;p2=0;playing=true;document.getElementById('msg').innerText='🏁 اجريييي! دوس بسرعة!';update();}
-function tap(n){if(!playing)return;if(n==1)p1+=8;else p2+=8;update();if(p1>=340){win(1);}if(p2>=340){win(2);}}
-function update(){document.getElementById('r1').style.left=p1+'px';document.getElementById('r2').style.left=p2+'px';}
-function win(n){playing=false;document.getElementById('msg').innerText=(n==1?'🔵 كودي كسب!':'🔴 تيمو كسب!')+' 🎉';if(n==1){document.getElementById('s1').innerText=+document.getElementById('s1').innerText+1;}else{document.getElementById('s2').innerText=+document.getElementById('s2').innerText+1;}let t=(+localStorage.getItem('codyTotal')||0)+20;localStorage.setItem('codyTotal',t);}
+let p1=0,p2=0,playing=false,wins1=0,wins2=0;
+function start(){p1=0;p2=0;playing=true;document.getElementById('msg').innerText='🏁 اجريييي! دوسوا مع بعض بسرعة!';update();}
+function tap(n,e){if(e)e.preventDefault();if(!playing)return;if(n==1)p1+=8;else p2+=8;update();if(p1>=330){win(1);}else if(p2>=330){win(2);}}
+function update(){document.getElementById('r1').style.left=Math.min(p1,330)+'px';document.getElementById('r2').style.left=Math.min(p2,330)+'px';}
+function win(n){playing=false;document.getElementById('msg').innerText=(n==1?'🔵 كودي كسب!':'🔴 تيمو كسب!')+' 🎉';if(n==1){wins1++;document.getElementById('s1').innerText=wins1;}else{wins2++;document.getElementById('s2').innerText=wins2;}let t=(+localStorage.getItem('codyTotal')||0)+20;localStorage.setItem('codyTotal',t);}
+// الحل: كل زرار بيسمع لمسات لوحده - مش بيستنى التاني
+let b1=document.getElementById('b1');let b2=document.getElementById('b2');
+b1.addEventListener('touchstart',e=>tap(1,e),{passive:false});
+b2.addEventListener('touchstart',e=>tap(2,e),{passive:false});
+b1.addEventListener('pointerdown',e=>{if(e.pointerType=='mouse')tap(1,e);});
+b2.addEventListener('pointerdown',e=>{if(e.pointerType=='mouse')tap(2,e);});
+// منع الموبايل يعمل زووم لما تدوس بسرعة
+document.addEventListener('touchstart',e=>{if(e.touches.length>1)e.preventDefault();},{passive:false});
+document.addEventListener('gesturestart',e=>e.preventDefault());
 </script>
 </body>
 </html>
